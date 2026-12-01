@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Time ♡ Desenvolvimento Web III</title>
+<style>
+:root{--bb:#FCE4EC;--bp:#F8BBD0;--bm:#EC8DB5;--pk:#E85D9E;--tx:#55434D;--card:#fff;--bg1:#FCE4EC;--bg2:#F8BBD0;--ok:#D3F0DC;--okb:#6BC28C;--no:#FBD3D8;--nob:#E26D7C;--sh:0 8px 24px rgba(232,93,158,.18);--chip:#FCE4EC;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--tx:#F7E6EE;--card:#3B2834;--bg1:#2B1D26;--bg2:#3A2433;--ok:#23493A;--no:#57303A;--sh:0 8px 24px rgba(0,0,0,.4);--chip:#4B3241}}
+:root[data-theme="dark"]{--tx:#F7E6EE;--card:#3B2834;--bg1:#2B1D26;--bg2:#3A2433;--ok:#23493A;--no:#57303A;--sh:0 8px 24px rgba(0,0,0,.4);--chip:#4B3241}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--tx);font:16px/1.55 "Nunito","Quicksand","Segoe UI",system-ui,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:18px 16px 60px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:0;line-height:1.2}
+h1{font-size:2.6rem;color:var(--pk);letter-spacing:-.5px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--sh);margin:14px 0}
+.hero{text-align:center;padding:24px 16px}
+.mascot{width:130px;height:130px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,var(--bp),var(--bm));display:grid;place-items:center;font-size:62px;position:relative;box-shadow:var(--sh);animation:fl 3s ease-in-out infinite}
+.mascot i{position:absolute;font-style:normal;font-size:22px}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.btn{display:block;width:100%;border:0;border-radius:20px;padding:15px 20px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;margin:8px 0;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.p{background:linear-gradient(135deg,var(--bm),var(--pk));color:#fff;box-shadow:0 6px 0 #c2417f}
+.s{background:var(--chip);color:var(--pk);box-shadow:0 5px 0 var(--bp)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.bar{height:12px;border-radius:99px;background:var(--chip);overflow:hidden}
+.bar b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--bm),var(--pk));transition:width .6s ease}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--chip);border-radius:16px;padding:10px 4px;font-size:.85rem}.stats b{display:block;font-size:1.4rem;color:var(--pk)}
+.cat{display:flex;gap:12px;align-items:center}.cat .ic{font-size:2rem;width:52px;height:52px;border-radius:16px;background:var(--chip);display:grid;place-items:center;flex:none}
+.cat .in{flex:1;min-width:0}.cat small{opacity:.75}
+.cat .btn{width:auto;padding:10px 16px;margin:0;flex:none}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--bp);background:var(--card);color:var(--tx);border-radius:18px;padding:13px 14px;margin:9px 0;font:inherit;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--pk);transform:translateX(3px)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--chip);color:var(--pk);display:grid;place-items:center}
+.opt.ok{background:var(--ok);border-color:var(--okb);animation:pop .4s}.opt.no{background:var(--no);border-color:var(--nob);animation:shake .4s}
+.opt:disabled{cursor:default}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q{font-size:1.1rem;font-weight:700;white-space:pre-line}
+code{background:var(--chip);color:var(--pk);padding:1px 6px;border-radius:8px;font-size:.9em;word-break:break-word}
+.fb{border-radius:18px;padding:14px;margin-top:12px;animation:in .3s}.fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;margin-bottom:8px;flex-wrap:wrap}
+.chipx{display:inline-block;background:var(--chip);color:var(--pk);border-radius:99px;padding:3px 11px;margin:3px 3px 0 0;font-size:.85rem;font-weight:800}
+details{background:var(--card);border-radius:20px;box-shadow:var(--sh);margin:12px 0;padding:4px 16px}
+summary{cursor:pointer;font-weight:800;padding:14px 0;color:var(--pk);list-style:none}summary::after{content:"▾";float:right}details[open] summary::after{content:"▴"}
+.ach{display:flex;gap:10px;align-items:center;padding:6px 0}.ach.lock{opacity:.4;filter:grayscale(1)}
+.big{font-size:3.4rem;text-align:center}.star{font-size:2rem;letter-spacing:4px;text-align:center}
+.link{background:none;border:0;color:var(--pk);font:inherit;font-weight:800;cursor:pointer;padding:6px}
+.fx{position:fixed;top:-30px;font-size:1.6rem;pointer-events:none;z-index:9;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.3}}
+label.sw{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+</style></head><body><div id="app"></div>
+<script>
+/* ============ DADOS (separados da lógica) ============ */
+const CATS=[{id:1,n:"Arquitetura Web e SPA",i:"🌐"},{id:2,n:"Monolito, SOA e Microsserviços",i:"🧩"},{id:3,n:"MongoDB e Spring Data",i:"🍃"},{id:4,n:"Testes com JUnit e Mockito",i:"🧪"},{id:5,n:"Segurança com Spring Security e JWT",i:"🔐"},{id:6,n:"SEO e Core Web Vitals",i:"🔍"}];
+const Q=[
+{c:6,q:"Ao otimizar uma aplicação web de e-commerce focada em vendas orgânicas, o desenvolvedor front-end inseriu o atributo `loading=\"lazy\"` na imagem principal de destaque (Hero Image) localizada no topo da página inicial. Qual a consequência direta dessa alteração no relatório de Core Web Vitals do Google?",o:["Melhora a estabilidade visual, reduzindo o valor de CLS para zero.","Bloqueia a Main Thread do navegador, aumentando drasticamente o tempo de INP.","Prejudica o LCP (Largest Contentful Paint), pois o navegador desprioriza o carregamento da imagem visível inicial.","Otimiza a indexação no Googlebot ao economizar Crawl Budget no primeiro acesso.","Não causa impacto algum, pois o navegador ignora `loading=\"lazy\"` em imagens de topo."],a:2,e:"O `loading=\"lazy\"` faz o navegador despriorizar a imagem até o usuário rolar perto dela. Na Hero Image, que já está visível na dobra inicial, isso atrasa o maior elemento da tela e prejudica o LCP."},
+{c:6,q:"Em relação ao ciclo de vida de processamento de páginas pelo motor de busca do Google (Googlebot), qual alternativa descreve com precisão a etapa de Indexação (Indexing)?",o:["É o momento em que o robô navega pela web descobrindo novas URLs através de arquivos `sitemap.xml`.","É a fase em que o Google analisa a estrutura semântica, arquivos de texto e mídias da página, armazenando os dados em um banco de dados global.","É o cálculo do algoritmo em tempo real para exibir o resultado da busca ao usuário final.","É a execução síncrona do código JavaScript no servidor do cliente antes de enviar a resposta HTTP.","É a etapa em que a aplicação limpa o cache do navegador para renovar as métricas de Core Web Vitals."],a:1,e:"Na Indexação o Googlebot analisa o HTML (texto, mídias e estrutura semântica) e salva no índice. Rastreamento é a busca de URLs; Exibição é a apresentação dos resultados."},
+{c:1,q:"Considere uma Single Page Application (SPA) onde o usuário navega entre a página de produtos e a página de detalhes sem que ocorra o recarregamento total da página HTML. Qual mecanismo do navegador possibilita alterar a URL visível e manter o histórico funcional dos botões \"Voltar\" e \"Avançar\"?",o:["Manipulação da History API do navegador (`pushState` / `replaceState`).","Chamadas síncronas através da Fetch API.","Reinicialização do contexto de sessão HTTP via Spring Security.","Uso de cookies de sessão criptografados com algoritmo BCrypt.","Redirecionamento com código de status HTTP `302 Found` emitido pelo servidor."],a:0,e:"A navegação sem recarregar depende da History API (`window.history.pushState`), que atualiza a URL e registra a rota no histórico sem nova requisição de documento completo ao servidor."},
+{c:3,q:"No desenvolvimento de APIs RESTful utilizando Spring Data JPA, é comum ocorrer a exceção `StackOverflowError` ao tentar retornar um objeto de entidade anotado com `@OneToMany` diretamente no Controller. Qual a causa técnica desse erro e qual a solução recomendada?",o:["Falta de um banco de dados relacional ativo; a solução é migrar para o Spring Data MongoDB.","Consulta sem clausula `WHERE`; a solução é utilizar o método `findAllById()`.","Recursão bidirecional na serialização JSON do Jackson; a solução é utilizar objetos DTOs ou anotações como `@JsonIgnore`.","Incompatibilidade de tipos na chave primária; a solução é alterar a chave para `UUID`.","Erro no pool de conexões do Hibernate; a solução é aumentar a propriedade `spring.datasource.hikari.maximum-pool-size`."],a:2,e:"O mapeamento bidirecional faz o Jackson serializar pai e filho recursivamente, em loop infinito. A solução é usar DTOs para controlar os dados expostos ou anotações como `@JsonIgnore`."},
+{c:2,q:"Analise as afirmativas a seguir sobre as características, vantagens e desafios de uma arquitetura de microsserviços em comparação com uma arquitetura monolítica:\n\nI. Cada microsserviço é implantado de forma independente e organizado ao redor de capacidades de negócio.\nII. A comunicação entre microsserviços ocorre preferencialmente via chamadas síncronas de banco de dados compartilhado.\nIII. Uma das maiores dificuldades operacionais dos microsserviços é a rastreabilidade e a centralização de logs distribuídos.\nIV. A adoção de microsserviços torna a esteira de CI/CD dispensável, já que os serviços são pequenos.\n\nÉ correto o que se afirma apenas em:",o:["I e II.","I e III.","II e IV.","I, III e IV.","II, III e IV."],a:1,e:"I e III estão corretas. A II é falsa: microsserviços têm bancos independentes (evita banco compartilhado). A IV é falsa: CI/CD é indispensável em microsserviços."},
+{c:4,q:"Um desenvolvedor backend está criando um teste unitário para a classe `ProdutoService` utilizando JUnit 5 e Mockito. O método testado consulta um repositório Spring Data (`ProdutoRepository`) através do método `findById(Long id)`. Ao definir o comportamento do mock, qual instrução representa o stubbing correto?",o:["`Mockito.when(produtoRepository.findById(1L)).thenReturn(produtoMock);`","`Mockito.when(produtoRepository.findById(1L)).thenReturn(Optional.of(produtoMock));`","`Mockito.doReturn(produtoMock).when(produtoRepository).save(1L);`","`Mockito.when(produtoRepository.findAll()).thenReturn(Optional.of(produtoMock));`","`Mockito.verify(produtoRepository, times(1)).findById(1L);`"],a:1,e:"O `findById` do Spring Data retorna `Optional<T>`. No Mockito, o valor do `thenReturn(...)` precisa ser encapsulado com `Optional.of(...)`."},
+{c:5,q:"Sobre a arquitetura de autenticação e autorização stateless utilizando JSON Web Tokens (JWT) e Spring Security, assinale a alternativa INCORRETA:",o:["A política de gerenciamento de sessão no Spring Security deve ser configurada como `SessionCreationPolicy.STATELESS`.","O token JWT é dividido em três partes: Header, Payload e Signature.","Por ser codificado em Base64URL, o Payload do JWT criptografa nativamente as informações, permitindo armazenar senhas sem risco de segurança.","O cliente deve enviar o token JWT no cabeçalho HTTP `Authorization` com a convenção `Bearer <token>`.","O filtro de segurança JWT customizado deve interceptar a requisição antes do `UsernamePasswordAuthenticationFilter`."],a:2,e:"A C é a incorreta: Base64URL não é criptografia. Qualquer pessoa decodifica o Payload e lê o conteúdo, então senhas e dados confidenciais jamais devem ir no JWT."},
+{c:6,q:"Em relação ao uso de HTML Semântico e seu impacto no SEO Técnico de uma aplicação web, assinale a afirmativa correta:",o:["O HTML Semântico serve exclusivamente para aplicar estilos CSS sem a necessidade de classes.","Substituir elementos semânticos (`<main>`, `<article>`) por `<div>` reduz o tempo de carregamento no navegador do usuário.","O uso de tags semânticas permite que o robô do buscador compreenda a hierarquia do conteúdo de forma imediata, otimizando o consumo do Crawl Budget.","O Googlebot ignora totalmente as tags HTML, avaliando apenas arquivos de imagem e scripts JavaScript.","Elementos semânticos prejudicam o desempenho das métricas de INP e CLS."],a:2,e:"O HTML semântico dá significado nativo à estrutura (`<article>`, `<nav>`, `<main>`), permitindo ao Googlebot identificar de imediato o conteúdo principal e economizar Crawl Budget."},
+{c:3,q:"Na integração de uma aplicação Spring Boot com o banco de dados NoSQL MongoDB Atlas utilizando Spring Data MongoDB, qual anotação deve ser utilizada na classe de domínio para indicar que ela representa um documento armazenado em uma coleção?",o:["`@Entity`","`@Table`","`@Document`","`@MongoEntity`","`@Collection`"],a:2,e:"No Spring Data MongoDB usa-se `@Document(collection = \"nome\")` para mapear a classe a uma coleção (diferente do `@Entity` do JPA relacional)."},
+{c:6,q:"Durante a otimização dos Core Web Vitals de um portal de notícias, a equipe técnica identificou que botões e links mudam de posição subitamente quando anúncios patrocinados terminam de carregar, fazendo com que usuários cliquem em itens indesejados. Qual métrica reflete esse problema e qual a sua solução técnica?",o:["INP; a solução é aplicar o algoritmo BCrypt nas requisições.","LCP; a solução é utilizar Server-Side Rendering (SSR).","CLS; a solução é definir explicitamente as dimensões de `width` e `height` nos containers e mídias.","Crawl Budget; a solução é desabilitar o CSRF no Spring Security.","LCP; a solução é inserir a anotação `@JsonIgnore` nos componentes front-end."],a:2,e:"A mudança repentina de elementos é instabilidade visual, medida pelo CLS (Cumulative Layout Shift). A solução é reservar espaço declarando `width` e `height` explícitos."}
+];
+const REV=[
+{t:"1. Arquitetura Web e SPA",i:"🌐",s:"Três jeitos de renderizar: no navegador (CSR), no servidor a cada pedido (SSR) ou pronto no build (SSG). Em SPA, a URL muda via JavaScript, sem recarregar a página.",c:["CSR: HTML quase vazio + bundle JS; navegação rápida, 1º load lento, SEO desafiador.","SSR: servidor gera o HTML; bom SEO; a hidratação (hydration) torna a página interativa.","SSG: HTML pré-compilado no build, servido via CDN; máxima velocidade e segurança.","History API: `pushState`, `replaceState` e evento `popstate`."],ex:"CSR: Figma, Trello. SSR: e-commerce e portais de notícias. SSG: blogs, documentação, landing pages.",k:["CSR","SSR","SSG","SPA","History API","Hydration","CDN"]},
+{t:"2. Monolito, SOA e Microsserviços",i:"🧩",s:"Monolito é uma unidade só. SOA reutiliza serviços, mas depende de um barramento central (ESB). Microsserviços são autônomos, por contexto de negócio.",c:["Monolito: simples no início, mas ponto único de falha e redeploy total.","Microsserviços: baixo acoplamento, alta coesão, banco por serviço, arquitetura poliglota.","Desafios: logs distribuídos com Correlation ID, testes E2E difíceis, CI/CD obrigatório."],ex:"Se o serviço de recomendações cai, o checkout continua funcionando.",k:["Microsserviços","ESB","Bounded Context","Database per Service","CI/CD","Correlation ID"]},
+{t:"3. MongoDB e Spring Data",i:"🍃",s:"No MongoDB, a classe vira um documento numa coleção, e o repositório já traz o CRUD pronto.",c:["`@Document(collection = \"nome\")` na classe e `@Id` no identificador (`ObjectId`, String).","A interface estende `MongoRepository<Entidade, String>`: `save()`, `findAll()`, `findById()`, `deleteById()`.","JPA + `@OneToMany` pode gerar `StackOverflowError`: use DTO ou `@JsonIgnore`."],ex:"`public interface UsuarioRepository extends MongoRepository<Usuario, String> {}`",k:["@Document","@Id","MongoRepository","NoSQL","DTO","@JsonIgnore"]},
+{t:"4. Testes com JUnit e Mockito",i:"🧪",s:"Teste unitário isola a regra de negócio, sem subir o Spring nem acessar o banco real.",c:["`@ExtendWith(MockitoExtension.class)`, `@Mock` para dependências, `@InjectMocks` na classe testada.","`findById` retorna `Optional<T>`: o stub usa `Optional.of(...)`.","Integração: `@SpringBootTest` ou `@WebMvcTest` + `MockMvc`."],ex:"`Mockito.when(repo.findById(id)).thenReturn(Optional.of(mock));`",k:["Mockito","@Mock","@InjectMocks","Stubbing","Optional","MockMvc"]},
+{t:"5. Segurança com Spring Security e JWT",i:"🔐",s:"Autenticação stateless: o servidor não guarda sessão. O cliente manda o token assinado em cada requisição.",c:["`SessionCreationPolicy.STATELESS` e cabeçalho `Authorization: Bearer <token>`.","JWT = Header . Payload . Signature.","Payload é só Base64URL, NÃO é criptografado: nunca coloque senhas.","`.addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)`"],ex:"Login uma vez, recebe o token e o envia nas próximas chamadas.",k:["JWT","Stateless","Bearer","Payload","Signature","SecurityFilterChain"]},
+{t:"6. SEO e Core Web Vitals",i:"🔍",s:"O Google rastreia, indexa e exibe. HTML semântico ajuda o robô, e as Core Web Vitals medem a experiência.",c:["Googlebot: Crawling, Indexing e Serving.","HTML semântico (`<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`) economiza Crawl Budget.","LCP < 2.5s: nunca use `loading=\"lazy\"` na Hero Image.","CLS < 0.1: defina `width` e `height` nas imagens e anúncios.","INP < 200ms: evite Long Tasks na Main Thread."],ex:"Anúncio que empurra o botão = CLS alto. Reserve o espaço do anúncio.",k:["LCP","CLS","INP","Crawl Budget","Googlebot","HTML semântico","sitemap.xml"]}
+];
+const PHR=["Você consegue! Um passo de cada vez ♡","Pequenos estudos, grandes conquistas ✨","Respira fundo, você está evoluindo 🌷","Cada questão te deixa mais perto da aprovação 💗"];
+const ACH=[{id:"a1",n:"🌸 Primeiros passos",d:"Acerte a primeira questão"},{id:"a2",n:"💗 Estudante dedicada",d:"Complete o quiz"},{id:"a3",n:"⭐ Mente brilhante",d:"Acerte 7 questões"},{id:"a4",n:"👑 Mestre do código",d:"Acerte todas as 10"}];
+
+/* ============ ESTADO + LOCALSTORAGE ============ */
+const K="studytime-dw3-v1";
+let S={best:null,ans:{},ach:[],shuf:false},G=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),app=$("#app");
+const L="ABCDE",esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+const ids=c=>Q.map((q,i)=>i).filter(i=>!c||Q[i].c===c);
+const wrong=()=>Q.map((q,i)=>i).filter(i=>S.ans[i]===0);
+const bar=p=>`<div class="bar"><b style="width:${p}%"></b></div>`;
+function boom(e){for(let i=0;i<22;i++){const x=document.createElement("span");x.className="fx";x.textContent=e||["💗","⭐","🌸","✨"][i%4];x.style.left=Math.random()*100+"vw";x.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(x);setTimeout(()=>x.remove(),2200)}}
+function go(h){app.innerHTML=h;app.style.animation="none";app.offsetHeight;app.style.animation="";window.scrollTo(0,0)}
+
+/* ============ TELAS ============ */
+function home(){
+ const done=Object.keys(S.ans).length,hit=Object.values(S.ans).filter(v=>v===1).length,w=wrong().length;
+ go(`<div class="card hero"><div class="mascot">💻<i style="top:4px;right:8px">✨</i><i style="bottom:10px;left:2px">🎀</i><i style="top:20px;left:-4px">💗</i></div>
+ <h1>Study Time ♡</h1><p style="margin:4px 0 14px;font-weight:700">Desenvolvimento Web III</p>
+ <p style="opacity:.85">${PHR[Math.random()*PHR.length|0]}</p>
+ <button class="btn p" onclick="start(ids())">Começar a estudar</button>
+ <button class="btn s" onclick="theory()">Revisar conteúdos</button>
+ ${w?`<button class="btn s" onclick="start(wrong())">Refazer só as erradas (${w})</button>`:""}
+ <label class="sw" style="justify-content:center;margin-top:8px"><input type="checkbox" ${S.shuf?"checked":""} onchange="S.shuf=this.checked;save()"> Embaralhar perguntas</label></div>
+ <div class="card"><div class="stats"><div><b>${Q.length}</b>questões</div><div><b>${done}/${Q.length}</b>respondidas</div><div><b>${S.best?S.best.pct+"%":"–"}</b>melhor resultado</div></div>
+ <p style="margin:12px 0 6px;font-weight:800">Progresso geral · ${hit} acertos</p>${bar(done/Q.length*100)}</div>
+ <h2 style="margin:20px 4px 0">Categorias</h2>
+ ${CATS.map(c=>{const a=ids(c.id),d=a.filter(i=>S.ans[i]!==undefined).length;return `<div class="card cat"><div class="ic">${c.i}</div><div class="in"><b>${c.n}</b><br><small>${a.length} pergunta${a.length>1?"s":""} · ${d}/${a.length} feitas</small>${bar(d/a.length*100)}</div><button class="btn p" onclick="start(ids(${c.id}))">Jogar</button></div>`}).join("")}
+ <h2 style="margin:20px 4px 0">Conquistas</h2><div class="card">${ACH.map(a=>`<div class="ach ${S.ach.includes(a.id)?"":"lock"}"><span style="font-size:1.6rem">${a.n.split(" ")[0]}</span><div><b>${a.n.slice(a.n.indexOf(' ')+1)}</b><br><small>${a.d}</small></div></div>`).join("")}</div>
+ <button class="link" onclick="if(confirm('Reiniciar todo o progresso?')){S={best:null,ans:{},ach:[],shuf:S.shuf};save();home()}">↺ Reiniciar progresso</button>`)}
+
+function start(list){if(!list.length)return;list=list.slice();if(S.shuf)list.sort(()=>Math.random()-.5);G={l:list,i:0,sc:0,h:0,e:0,st:0,bs:0,done:false,log:[]};quiz()}
+function quiz(){
+ const n=G.l[G.i],q=Q[n],c=CATS.find(x=>x.id===q.c);G.done=false;
+ go(`<div class="top"><button class="link" onclick="if(confirm('Sair do quiz?'))home()">← Sair</button><span>⭐ ${G.sc} pts</span><span>🔥 ${G.st}</span><span>✅ ${G.h} · ❌ ${G.e}</span></div>
+ ${bar(G.i/G.l.length*100)}
+ <div class="card"><small>${c.i} ${c.n} · Questão ${G.i+1} de ${G.l.length}</small><p class="q">${fmt(q.q)}</p>
+ ${q.o.map((t,k)=>`<button class="opt" onclick="pick(${k})"><b>${L[k]}</b><span>${fmt(t)}</span></button>`).join("")}
+ <div id="fb"></div></div>`)}
+function pick(k){
+ if(G.done)return;G.done=true;const n=G.l[G.i],q=Q[n],ok=k===q.a,b=document.querySelectorAll(".opt");
+ b.forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===k)x.classList.add("no")});
+ S.ans[n]=ok?1:0;G.log.push({n,k,ok});
+ if(ok){G.h++;G.sc+=10;G.st++;G.bs=Math.max(G.bs,G.st);boom()}else{G.e++;G.st=0}
+ save();
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Arrasou! Você acertou! 💗 +10 pontos":"Não desanime! Agora você aprendeu algo novo! 🌷"}</b>
+ ${ok?"":`<p style="margin:6px 0 0">Resposta correta: <b>${L[q.a]}</b></p>`}<p style="margin:6px 0 0">${fmt(q.e)}</p>${G.st>=2?`<p style="margin:6px 0 0">🔥 ${G.st} acertos seguidos!</p>`:""}</div>
+ <button class="btn p" style="margin-top:14px" onclick="next()">${G.i+1<G.l.length?"Próxima questão":"Ver resultado"}</button>`;
+ document.querySelector(".bar b").style.width=(G.i+1)/G.l.length*100+"%";
+ $("#fb").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function next(){G.i++;G.i<G.l.length?quiz():result()}
+function result(){
+ const t=G.l.length,pct=Math.round(G.h/t*100),st=Math.round(G.h/t*5);
+ const lv=pct>=90?["👑","Você é uma mestre do Desenvolvimento Web! 👑"]:pct>=70?["💗","Muito bem! Você domina boa parte do conteúdo! 💗"]:pct>=40?["🌷","Você está evoluindo! 🌷"]:["🌱","Continue praticando! 🌱"];
+ const un=[];const add=x=>{if(!S.ach.includes(x)){S.ach.push(x);un.push(ACH.find(a=>a.id===x).n)}};
+ if(G.log.some(l=>l.ok))add("a1");add("a2");if(G.h>=7)add("a3");if(G.h===10)add("a4");
+ if(!S.best||pct>S.best.pct)S.best={pct,sc:G.sc};save();boom(lv[0]);
+ go(`<div class="card hero"><div class="big">${lv[0]}</div><h2 style="color:var(--pk)">${lv[1]}</h2>
+ <div class="star">${"⭐".repeat(st)}${"☆".repeat(5-st)}</div>
+ <div class="stats" style="margin:14px 0"><div><b>${G.sc}</b>pontos</div><div><b>${G.h}</b>acertos</div><div><b>${G.e}</b>erros</div></div>
+ <p><b>${pct}%</b> de aproveitamento · maior sequência 🔥 ${G.bs}</p>${bar(pct)}
+ ${un.length?`<p style="margin-top:12px"><b>Nova conquista!</b><br>${un.join("<br>")}</p>`:""}
+ <p style="opacity:.8">Melhor resultado: ${S.best.pct}%</p>
+ <button class="btn p" onclick="start(G.l.slice().sort((a,b)=>a-b))">Jogar novamente</button>
+ <button class="btn s" onclick="answers()">Revisar minhas respostas</button>
+ ${G.e?`<button class="btn s" onclick="start(G.log.filter(l=>!l.ok).map(l=>l.n))">Refazer só as erradas</button>`:""}
+ <button class="btn s" onclick="home()">Voltar ao início</button></div>`)}
+function answers(){
+ go(`<button class="link" onclick="result()">← Resultado</button>${G.log.map((l,j)=>{const q=Q[l.n];return `<details ${l.ok?"":"open"}><summary>${l.ok?"✅":"❌"} Questão ${j+1}</summary><p class="q">${fmt(q.q)}</p><p>Sua resposta: <b>${L[l.k]}</b> · Correta: <b>${L[q.a]}</b></p><p>${fmt(q.o[q.a])}</p><p>${fmt(q.e)}</p></details>`}).join("")}`)}
+function theory(){
+ go(`<div class="top"><button class="link" onclick="home()">← Início</button></div><h1 style="font-size:2rem">Revisão 📖</h1><p>Toque num assunto para abrir.</p>
+ ${REV.map(r=>`<details><summary>${r.i} ${r.t}</summary><p>${fmt(r.s)}</p><b>Conceitos importantes</b><ul>${r.c.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul><b>Exemplo prático</b><p>${fmt(r.ex)}</p><b>Palavras-chave</b><div style="padding-bottom:14px">${r.k.map(x=>`<span class="chipx">${esc(x)}</span>`).join("")}</div></details>`).join("")}
+ <button class="btn p" onclick="start(ids())">Testar o que aprendi</button>`)}
+home();
+</script></body></html>
